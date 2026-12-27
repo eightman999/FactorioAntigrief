@@ -79,9 +79,9 @@ export async function createPagedEmbed(
 	let page = 0
 	const embed = new MessageEmbed(embedMsgOptions)
 
-	// if the amount of pages is 1 then there is actually only one page, f.e. 5/5 = 1 but the program will work with 0, 1
-	const maxPages = Math.floor(fields.length / newOptions.maxPageCount)
-	embed.fields = fields.slice(0, options.maxPageCount)
+	// Count a partial final page and use the same size limit on every page.
+	const maxPages = Math.ceil(fields.length / newOptions.maxPageCount)
+	embed.fields = fields.slice(0, newOptions.maxPageCount)
 
 	let message: Message
 	if (messageOrInteraction instanceof Message)
